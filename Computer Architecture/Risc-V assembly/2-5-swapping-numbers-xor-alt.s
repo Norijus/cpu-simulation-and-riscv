@@ -1,0 +1,129 @@
+.data 
+
+  
+
+numberOneMsg: .string "Please enter your first number for sorting.\n" 
+
+numberTwoMsg: .string "Please enter your second number for sorting.\n" 
+
+sortedMsg: .string "The order is: " 
+
+  
+
+.text 
+
+  
+
+#Output first message  
+
+addi a7, zero, 4 
+
+la a0,numberOneMsg 
+
+ecall 
+
+  
+
+#Store first value 
+
+addi a7, zero, 5 
+
+ecall 
+
+add s0, zero, a0 
+
+  
+
+  
+
+#Output second message 
+
+addi a7, zero, 4 
+
+la a0,numberTwoMsg 
+
+ecall 
+
+  
+
+#Store second value 
+
+addi a7, zero, 5 
+
+ecall 
+
+add s1, zero, a0 
+
+  
+
+#Check if sorted already. 
+
+sgt t1, s0, s1 
+
+bnez t1, sorted 
+
+  
+
+#If not sort the values s0 and s1 
+
+Xor s0, s0, s1 
+
+Xor s1, s0, s1 
+
+Xor s0, s0, s1 
+
+  
+
+#Branches to sorted if t1 != 1 
+
+sorted: 
+
+  
+
+#output sorting message 
+
+addi a7, zero, 4 
+
+la a0, sortedMsg 
+
+ecall 
+
+  
+
+#output values from s0 and s1. 
+
+#input first value to a0 
+
+addi a7, zero, 1 
+
+add a0, zero, s0 
+
+ecall 
+
+  
+
+#ouput seperator 
+
+addi a7, zero, 11 
+
+li a0,',' 
+
+ecall 
+
+  
+
+#output second value to a0 
+
+addi a7, zero, 1 
+
+add a0, zero, s1 
+
+ecall 
+
+  
+
+#END PROGRAM CALL 
+
+addi a7, zero, 10 
+
+ecall
