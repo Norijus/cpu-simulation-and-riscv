@@ -7,9 +7,13 @@ Logisim-evolution CPU simulation (v4.0.0) covering ALU, subroutines, arrays, loo
 ## Opening the Circuit & Loading Instructions
 
 1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `/Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, ALU, or `DMX`) and your main CPU circuit.
+   
 2. **Save your `v2.0 raw` files:** Put your demo instructions and ROM data into plain `.txt` files with `v2.0 raw` on the very first line.
+   
 3. **Load program instructions:** Right-click the instruction memory component on the schematic and choose **Load Image...**, then select your program `.txt` file so execution begins from address `0x00`.
+   
 4. **Load secondary ROM data (`8xxx`):** For the ROM banner demo, right-click the secondary ROM component, select **Load Image...**, and load the `v2.0 raw` banner image (`48 49 21 0A`).
+   
 5. **Edit values directly (optional):** Right-click a memory component and choose **Edit Contents...** if you want to inspect or change individual hex words without reloading a file.
 
 ## Instruction Format (16-Bit)
