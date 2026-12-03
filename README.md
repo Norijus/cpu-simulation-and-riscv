@@ -201,27 +201,35 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
 
 * **`2-1-to-2-3-sum-and-bitwise.s`:** Prompts for two 2-digit integers (`ecall` `5`), computes their sum (`add`), bitwise OR (`or`), and bitwise NAND (`and` + `not`), and prints each result to the console (`ecall` `1` / `4`).
   * *Sample input:* `25` and `14` → Total: `39`, Bitwise Or: `31`, Bitwise NAND: `-13`.
+
     
 * **`2-4-sum-and-bitwise-subroutine.s`:** Refactors the output logic from `2-1`–`2-3` into a reusable `outMsgANDNumber` subroutine called via `jal` (passing the string pointer in `a0` and value in `a1`, returning via `ret`).
   * *Sample input:* `25` and `14` → Produces identical output to `2-1-to-2-3-sum-and-bitwise.s` while verifying subroutine calls and `ra` return flow.
+
     
 * **`2-5-swapping-numbers.s`:** Reads two integers into `s0` and `s1`, checks `sgt t1, s0, s1` to see if they are already in descending order, and swaps them using a temporary register (`s2`) before printing `s0,s1`.
   * *Sample inputs:* `(12, 45)` → `45,12`; `(45, 12)` → `45,12`.
+
     
 * **`2-5-swapping-numbers-xor-alt.s`:** Performs the same descending-order check and two-number sort as `2-5-swapping-numbers.s`, replacing the temporary register with an in-place three-step `xor` swap (`s0`, `s1`).
   * *Sample inputs:* `(12, 45)` → `45,12`; `(10, 10)` → `10,10`.
+
     
 * **`2-6-countdown-loop.s`:** Sorts two input numbers into descending order (`s0` = start, `s1` = end) and counts down by `1` per iteration (`addi s0, s0, -1`), calling the `Output` subroutine on each step until `s0 == s1` and printing the final value at `loopdone`.
   * *Sample input:* `3` and `7` → Outputs `7,3` followed by `7 6 5 4 3 `.
+
     
 * **`2-7-arrays.s`:** Sorts two input numbers (`s2` down to `s3`), populates a 32-bit word array at `0x10010080` using `slli t0, s1, 2` and `sw`, then loops back through the array to print each stored element.
   * *Sample input:* `10` and `14` → Outputs `14,10` followed by `14 13 12 11 10 `.
+
     
 * **`2-8-snakes-and-ladders.s`:** Implements a 100-tile (`0`–`99`) Snakes and Ladders game in RARS:
   
   * **Board setup (`arrayFilling`):** Places 10 random snakes (`'S'`, ASCII `83`) and 10 random ladders (`'L'`, ASCII `76`) into the 100-byte `board` space via syscall `42`.
+
     
   * **Display (`displayArray`):** Renders a 10×10 tab-separated grid showing tile numbers, `'S'`, `'L'`, and the player marker `'P'` (ASCII `80`) at position `s9`.
+
     
   * **Turn loop (`rollDice` & `movePlayer`):** Rolls two 6-sided dice (`ecall` `42` with bound `6`, `+ 1` each), moves `s9` forward, moves down one row (`-10`, clamped at `0`) on `'S'`, moves up one row (`+10`, clamped at `99`) on `'L'`, and ends when `s9 == 99`.
 
