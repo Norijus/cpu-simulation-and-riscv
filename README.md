@@ -38,6 +38,9 @@ Each 16-bit instruction word (`bits 15-0`) is split into three fields:
 * **Pin `6` (`6xxx`):** Keyboard input (`KEYBOARD_INPUT`)
 * **Pin `7` (`7xxx`):** Keyboard clear (`CLEAR_KEYBOARD`)
 * **Pin `8` (`8xxx`):** Secondary ROM read (`ACCESS_EXTRA`)
+* **Pins `10`–`14` (`Axxx`–`Exxx`):** Spare decoder pins available for future instructions or peripheral controls
+* **Pin `15` (`Fxxx`):** Stop / Halt (`HALT` / clock or `PC` advance gate)
+
 
 ## Verified Demos
 
