@@ -235,7 +235,7 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
 
 ## Quick Code Notes Before Submission
 
-* **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`[cite: 7].
+* **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`.
   
-* **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`[cite: 8]. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads[cite: 8].
+* **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads.
   
