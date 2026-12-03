@@ -187,34 +187,47 @@ F000
 
 # RISC-V Assembly Exercises (`2-1` to `2-8`)
 
-A collection of RISC-V assembly exercises (`2-1` through `2-8`) covering arithmetic, bitwise logic, subroutines, swapping, loops, arrays, and a Snakes and Ladders game built across three progressive iterations[cite: 1]. Each program uses small, deterministic test cases/input sets to verify correctness before submission.
+A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through `2-8`) progressing from console I/O, arithmetic, and bitwise operations to subroutines, sorting/swapping, countdown loops, 32-bit word arrays, and a 10×10 Snakes and Ladders game.
 
-## How to Run & Test
+## How to Run (RARS)
 
-1. Open the target `.s` file in your RISC-V assembler/simulator (such as RARS, Venus, or Spike).
-2. Assemble and run the program using a small, fixed test input set so each branch and calculation can be checked deterministically.
-3. Inspect the target registers and/or memory addresses before and after execution to confirm expected outputs and state transitions.
+1. Open any `.s` file in **RARS** (RISC-V Assembler and Runtime Simulator).
+   
+2. Press **F3** (Assemble) and **F5** (Run).
+   
+3. Interact via the **Run I/O** console when prompted for numbers or `Enter` key presses.
 
-## Exercises Overview & Test Strategy
+## Program Breakdown & Test Cases
 
-* **`2-1-to-2-3-sum-and-bitwise.s`:** Tests basic arithmetic (addition/subtraction) and bitwise operations (`AND`, `OR`, `XOR`, shifts) on concrete input pairs, checking result registers and edge cases (such as `0` or negative values)[cite: 1].
+* **`2-1-to-2-3-sum-and-bitwise.s`:** Prompts for two 2-digit integers (`ecall` `5`), computes their sum (`add`), bitwise OR (`or`), and bitwise NAND (`and` + `not`), and prints each result to the console (`ecall` `1` / `4`).
+  * *Sample input:* `25` and `14` → Total: `39`, Bitwise Or: `31`, Bitwise NAND: `-13`.
+    
+* **`2-4-sum-and-bitwise-subroutine.s`:** Refactors the output logic from `2-1`–`2-3` into a reusable `outMsgANDNumber` subroutine called via `jal` (passing the string pointer in `a0` and value in `a1`, returning via `ret`).
+  * *Sample input:* `25` and `14` → Produces identical output to `2-1-to-2-3-sum-and-bitwise.s` while verifying subroutine calls and `ra` return flow.
+    
+* **`2-5-swapping-numbers.s`:** Reads two integers into `s0` and `s1`, checks `sgt t1, s0, s1` to see if they are already in descending order, and swaps them using a temporary register (`s2`) before printing `s0,s1`.
+  * *Sample inputs:* `(12, 45)` → `45,12`; `(45, 12)` → `45,12`.
+    
+* **`2-5-swapping-numbers-xor-alt.s`:** Performs the same descending-order check and two-number sort as `2-5-swapping-numbers.s`, replacing the temporary register with an in-place three-step `xor` swap (`s0`, `s1`).
+  * *Sample inputs:* `(12, 45)` → `45,12`; `(10, 10)` → `10,10`.
+    
+* **`2-6-countdown-loop.s`:** Sorts two input numbers into descending order (`s0` = start, `s1` = end) and counts down by `1` per iteration (`addi s0, s0, -1`), calling the `Output` subroutine on each step until `s0 == s1` and printing the final value at `loopdone`.
+  * *Sample input:* `3` and `7` → Outputs `7,3` followed by `7 6 5 4 3 `.
+    
+* **`2-7-arrays.s`:** Sorts two input numbers (`s2` down to `s3`), populates a 32-bit word array at `0x10010080` using `slli t0, s1, 2` and `sw`, then loops back through the array to print each stored element.
+  * *Sample input:* `10` and `14` → Outputs `14,10` followed by `14 13 12 11 10 `.
+    
+* **`2-8-snakes-and-ladders.s`:** Implements a 100-tile (`0`–`99`) Snakes and Ladders game in RARS:
   
-* **`2-4-sum-and-bitwise-subroutine.s`:** Wraps sum and bitwise logic into a callable subroutine (`jal`/`jalr`, `ra`), testing multiple calls to confirm return addresses and registers are preserved cleanly[cite: 1].
-  
-* **`2-5-swapping-numbers.s`:** Swaps two values using a temporary register/memory load-store flow, verifying before-and-after values on distinct inputs[cite: 1].
-  
-* **`2-5-swapping-numbers-xor-alt.s`:** Swaps two values in-place using three `XOR` operations without a temporary register, testing distinct inputs as well as equal values or `0`[cite: 1].
-  
-* **`2-6-countdown-loop.s`:** Initializes a small counter (such as `5` or `10`), decrements in a loop, and branches to exit—verifying exact termination without off-by-one or infinite loops[cite: 1].
-  
-* **`2-7-arrays.s`:** Iterates over a short 3–5 element array in memory using a base pointer and `+4` byte offsets for 32-bit words, checking reads and writes back to memory[cite: 1].
-  
-* **`2-8-snakes-and-ladders.s`:** Implements a Snakes and Ladders game across three separate project iterations using scripted/controlled move sequences to verify movement, snakes, ladders, and win/edge-case rules[cite: 1].
+  * **Board setup (`arrayFilling`):** Places 10 random snakes (`'S'`, ASCII `83`) and 10 random ladders (`'L'`, ASCII `76`) into the 100-byte `board` space via syscall `42`.
+    
+  * **Display (`displayArray`):** Renders a 10×10 tab-separated grid showing tile numbers, `'S'`, `'L'`, and the player marker `'P'` (ASCII `80`) at position `s9`.
+    
+  * **Turn loop (`rollDice` & `movePlayer`):** Rolls two 6-sided dice (`ecall` `42` with bound `6`, `+ 1` each), moves `s9` forward, moves down one row (`-10`, clamped at `0`) on `'S'`, moves up one row (`+10`, clamped at `99`) on `'L'`, and ends when `s9 == 99`.
 
-## Snakes and Ladders (`2-8`) — Three Iterations
+## Quick Code Notes Before Submission
 
-Each iteration lives as its own project/version and is checked with a small, repeatable test run:
-
-* **Iteration 1 — Basic Movement & Loop:** Advances player position along the board with fixed moves/steps until reaching or passing the goal square, verifying loop termination and final position.
-* **Iteration 2 — Snakes & Ladders:** Adds snake and ladder jump checks and runs a scripted move sequence hitting normal squares, a ladder, and a snake so every jump branch is verified.
-* **Iteration 3 — Full / Edge-Case Rules:** Adds complete game/edge-case handling (such as exact-win/overshoot rules, bounds checks, or final status tracking) and tests each condition individually.
+* **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`[cite: 7].
+  
+* **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`[cite: 8]. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads[cite: 8].
+  
