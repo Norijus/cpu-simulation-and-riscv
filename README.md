@@ -41,7 +41,7 @@ Each 16-bit instruction word (`bits 15-0`) is split into three fields:
 
 ## 1) Rom Access + Keyboard-to-TTY Program
 
-![Rom Access + Keyboard-to-TTY Program](assets/CountdownDemo.gif)
+![Rom Access + Keyboard-to-TTY Program](assets/romaccess.gif)
 
   ### Example ROM Access + Keyboard-to-TTY Program (`v2.0 raw`) NOTE: LOAD TO `Instruction_Memory`
 
