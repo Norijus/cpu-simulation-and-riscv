@@ -77,7 +77,9 @@ v2.0 raw
 # 0x0F: Jump back to 0x09
 4009
 ```
+
 ### Example ROM Test Data (`v2.0 raw`) NOTE: LOAD TO `Extra_Storage`
+
 ```text
 v2.0 raw
 48
@@ -85,4 +87,85 @@ v2.0 raw
 21
 0A
 ```
+
 ## 2) Countdown Program
+
+![Countdown Program](assets/CountdownDemo.gif)
+
+ ### Example Countdown Program (`v2.0 raw`) NOTE: LOAD TO `Instruction_Memory`
+
+ ```text
+v2.0 raw
+
+# Countdown 9 down to 1
+9000           # Clear TTY
+10FF 3011      # Store -1 (0xFF) in Data_Memory[0x11]
+1009 3010      # ACC = 9, store count in Data_Memory[0x10]
+
+# LoopStart (word address 0x05)
+2010 2600 5000 # Load count from 0x10, lower nibble to ASCII, print digit
+100A 5000      # Load '\n' (0x0A), print newline
+2010 2111      # Load count from 0x10, ACC = ACC + Data_Memory[0x11] (count - 1)
+3010           # Save decremented count back to Data_Memory[0x10]
+4005           # If ACC != 0, jump back to LoopStart (0x05)
+
+F000           # Halt when ACC reaches 0
+```
+
+## 3) Swapping Numbers Based On A > B + TTY Output Program
+
+![Swapping Numbers Program](assets/swap.gif)
+
+ ### Example Swapping Numbers Program (`v2.0 raw`) NOTE: LOAD TO `Instruction_Memory`
+ 
+  ```text
+v2.0 raw
+
+# 0x00: Clear TTY
+9000
+# 0x01..0x02: RAM[0x00] = 0x5D (swap test starts with 0x5D in 0x00, 0x1C in 0x01)
+105D
+3000
+# 0x03..0x04: RAM[0x01] = 0x1C
+101C
+3001
+
+# 0x05: Load RAM[0x00] into ACC
+2000
+# 0x06: Check ACC > RAM[0x01] (ALU op 5)
+2501
+# 0x07: If non-zero, jump to Swap at 0x17 (23 in decimal)
+4017
+
+# 0x08..0x0A: Print upper nibble of RAM[0x00] -> '1'
+2000
+2700
+5000
+# 0x0B..0x0D: Print lower nibble of RAM[0x00] -> 'C'
+2000
+2600
+5000
+# 0x0E..0x0F: Print space (' ')
+1020
+5000
+
+# 0x10..0x12: Print upper nibble of RAM[0x01] -> '5'
+2001
+2700
+5000
+# 0x13..0x15: Print lower nibble of RAM[0x01] -> 'D'
+2001
+2600
+5000
+# 0x16: Halt
+F000
+
+# 0x17..0x1D: Swap RAM[0x00] and RAM[0x01] via RAM[0x02], then loop back to 0x05
+2000
+3002
+2001
+3000
+2002
+3001
+4005
+ ```
