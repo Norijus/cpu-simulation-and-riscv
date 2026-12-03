@@ -6,7 +6,7 @@ Logisim-evolution CPU simulation (v4.0.0) covering ALU, subroutines, arrays, loo
 
 ## Opening the Circuit & Loading Instructions
 
-1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `/Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, ALU, or `DMX`) and your main CPU circuit.
+1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `/Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, `ALU`, or `DMX`) and your main CPU circuit.
    
 2. **Save your `v2.0 raw` files:** Put your demo instructions and ROM data into plain `.txt` files with `v2.0 raw` on the very first line.
    
