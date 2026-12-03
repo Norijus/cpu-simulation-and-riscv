@@ -238,4 +238,14 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
 * **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`.
   
 * **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads.
-  
+
+  ## RISC-V (RARS) Assembly Demo Runs
+
+1. Open the target `.s` file in **RARS**.
+2. Assemble (**F3**) and run (**F5**), supplying small deterministic inputs in **Run I/O** when prompted.
+3. Check console output and registers (`s0`–`s4`, `t0`–`t2`, `a0`, `a1`) or memory (`0x10010080` for arrays):
+   * **`2-1-to-2-3-sum-and-bitwise.s` & `2-4-sum-and-bitwise-subroutine.s`:** Test two integers (e.g., `25` and `14`) to verify sum, bitwise OR, and bitwise NAND via direct code and via the `outMsgANDNumber` subroutine.
+   * **`2-5-swapping-numbers.s` & `2-5-swapping-numbers-xor-alt.s`:** Test unsorted pairs (e.g., `12`, `45`), already-sorted pairs (e.g., `45`, `12`), and equal values (`10`, `10`).
+   * **`2-6-countdown-loop.s`:** Test two bounds (e.g., `3` and `7`) to verify descending sort (`7,3`) and step-by-step countdown (`7 6 5 4 3 `).
+   * **`2-7-arrays.s`:** Test two numbers (e.g., `10` and `14`) to verify descending fill into memory (`0x10010080`) and read-back (`14 13 12 11 10 `).
+   * **`2-8-snakes-and-ladders.s`:** Run the 10×10 board game across its three project iterations (see the Snakes and Ladders demos README).
