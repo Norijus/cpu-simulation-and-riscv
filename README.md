@@ -29,11 +29,11 @@ Each 16-bit instruction word (`bits 15-0`) is split into three fields:
 
 ## Verified Demos
 
-1. **Countdown (`9` to `1`):** Exercises accumulator/ALU decrementing, loop control, and TTY output.
-2. **Swap & Print (`1C` & `5D`):** Exercises comparisons (`2501`), conditional branching (`4017`), main RAM storage and swap (`2xxx`/`3xxx` via `Use_Memory`), nibble extraction and ASCII conversion (`2700`/`2600`), and loop-back (`4005`).
-3. **ROM Access & Keyboard-to-TTY (`8xxx` + `6xxx`):**
+1. **ROM Access & Keyboard-to-TTY (`8xxx` + `6xxx`):**
    * Loads ASCII characters (`48 49 21 0A` = `HI!\n`) from secondary ROM (`8000`–`8003`) and prints them to the TTY (`5000`).
    * Loops reading keyboard characters (`6000`), branching on non-zero `ACC` (`400D`), forcing a non-zero `ACC` (`1001`) before loop-back (`4009`) so polling continues smoothly, and outputting characters to the TTY (`5000`).
+3. **Countdown (`9` to `1`):** Exercises accumulator/ALU decrementing, loop control, and TTY output.
+4. **Swap & Print (`1C` & `5D`):** Exercises comparisons (`2501`), conditional branching (`4017`), main RAM storage and swap (`2xxx`/`3xxx` via `Use_Memory`), nibble extraction and ASCII conversion (`2700`/`2600`), and loop-back (`4005`).
 
 # Demos
 
