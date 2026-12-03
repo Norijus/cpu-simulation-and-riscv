@@ -185,4 +185,36 @@ F000
 4005
  ```
 
-# Risc-V Programs
+# RISC-V Assembly Exercises (`2-1` to `2-8`)
+
+A collection of RISC-V assembly exercises (`2-1` through `2-8`) covering arithmetic, bitwise logic, subroutines, swapping, loops, arrays, and a Snakes and Ladders game built across three progressive iterations[cite: 1]. Each program uses small, deterministic test cases/input sets to verify correctness before submission.
+
+## How to Run & Test
+
+1. Open the target `.s` file in your RISC-V assembler/simulator (such as RARS, Venus, or Spike).
+2. Assemble and run the program using a small, fixed test input set so each branch and calculation can be checked deterministically.
+3. Inspect the target registers and/or memory addresses before and after execution to confirm expected outputs and state transitions.
+
+## Exercises Overview & Test Strategy
+
+* **`2-1-to-2-3-sum-and-bitwise.s`:** Tests basic arithmetic (addition/subtraction) and bitwise operations (`AND`, `OR`, `XOR`, shifts) on concrete input pairs, checking result registers and edge cases (such as `0` or negative values)[cite: 1].
+  
+* **`2-4-sum-and-bitwise-subroutine.s`:** Wraps sum and bitwise logic into a callable subroutine (`jal`/`jalr`, `ra`), testing multiple calls to confirm return addresses and registers are preserved cleanly[cite: 1].
+  
+* **`2-5-swapping-numbers.s`:** Swaps two values using a temporary register/memory load-store flow, verifying before-and-after values on distinct inputs[cite: 1].
+  
+* **`2-5-swapping-numbers-xor-alt.s`:** Swaps two values in-place using three `XOR` operations without a temporary register, testing distinct inputs as well as equal values or `0`[cite: 1].
+  
+* **`2-6-countdown-loop.s`:** Initializes a small counter (such as `5` or `10`), decrements in a loop, and branches to exit—verifying exact termination without off-by-one or infinite loops[cite: 1].
+  
+* **`2-7-arrays.s`:** Iterates over a short 3–5 element array in memory using a base pointer and `+4` byte offsets for 32-bit words, checking reads and writes back to memory[cite: 1].
+  
+* **`2-8-snakes-and-ladders.s`:** Implements a Snakes and Ladders game across three separate project iterations using scripted/controlled move sequences to verify movement, snakes, ladders, and win/edge-case rules[cite: 1].
+
+## Snakes and Ladders (`2-8`) — Three Iterations
+
+Each iteration lives as its own project/version and is checked with a small, repeatable test run:
+
+* **Iteration 1 — Basic Movement & Loop:** Advances player position along the board with fixed moves/steps until reaching or passing the goal square, verifying loop termination and final position.
+* **Iteration 2 — Snakes & Ladders:** Adds snake and ladder jump checks and runs a scripted move sequence hitting normal squares, a ladder, and a snake so every jump branch is verified.
+* **Iteration 3 — Full / Edge-Case Rules:** Adds complete game/edge-case handling (such as exact-win/overshoot rules, bounds checks, or final status tracking) and tests each condition individually.
