@@ -249,3 +249,72 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
    * **`2-6-countdown-loop.s`:** Test two bounds (e.g., `3` and `7`) to verify descending sort (`7,3`) and step-by-step countdown (`7 6 5 4 3 `).
    * **`2-7-arrays.s`:** Test two numbers (e.g., `10` and `14`) to verify descending fill into memory (`0x10010080`) and read-back (`14 13 12 11 10 `).
    * **`2-8-snakes-and-ladders.s`:** Run the 10×10 board game across its three project iterations (see the Snakes and Ladders demos README).
+  
+     # Project Demos
+
+A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, including exact test inputs and expected outputs.
+
+## Demo 1: `2.1–2.4` — Sum, Bitwise Operations & Subroutine
+
+![Swapping Numbers Program](assets/e1.gif)
+
+* **Files:**
+  * `2-1-to-2-3-sum-and-bitwise.s`
+  * `2-4-sum-and-bitwise-subroutine.s`
+* **Purpose:** Demonstrates integer console I/O (`ecall` `4` and `5`), arithmetic addition (`add`), bitwise `OR` (`or`), bitwise `NAND` (`and` + `not`), and refactoring output logic into a callable subroutine (`jal outMsgANDNumber` / `ret`).
+* **Test Inputs:** `25` and `14` *(optional second run: `85` and `42`)*
+* **Expected Output:**
+  * **For `25` and `14`:**
+    * Total: `39`
+    * Bitwise OR: `31`
+    * Bitwise NAND: `-9`
+  * **For `85` and `42`:**
+    * Total: `127`
+    * Bitwise OR: `127`
+    * Bitwise NAND: `-1`
+
+---
+
+## Demo 2: `2.5` — Two-Number Sort & Swap (Temp Register & In-Place XOR)
+
+![Swapping Numbers Program](assets/e2.gif)
+
+* **Files:**
+  * `2-5-swapping-numbers.s`
+  * `2-5-swapping-numbers-xor-alt.s`
+* **Purpose:** Compares two input integers (`sgt`) and orders them descending (`s0 >= s1`), comparing a standard temporary-register swap (`s2`) against an in-place three-step `XOR` swap.
+* **Test Inputs & Expected Outputs:**
+  * **Run 1 (Unsorted — triggers swap):** `12`, `45` → `45,12`
+  * **Run 2 (Already sorted — skips swap):** `45`, `12` → `45,12`
+  * **Run 3 (Equal values — XOR edge case):** `10`, `10` → `10,10`
+
+---
+
+## Demo 3: `2.6–2.7` — Countdown Loop & 32-Bit Word Array
+
+![Swapping Numbers Program](assets/e3.gif)
+
+* **Files:**
+  * `2-6-countdown-loop.s`
+  * `2-7-arrays.s`
+* **Purpose:**
+  * **`2.6`:** Sorts two bounds descending and decrements in a loop (`addi s0, s0, -1`), calling `Output` on each iteration until reaching the lower bound.
+  * **`2.7`:** Populates a 32-bit word array at `0x10010080` using `+4` byte offsets (`slli t0, s1, 2` and `sw`) and iterates back through memory to print the stored values.
+* **Test Inputs & Expected Outputs:**
+  * **`2.6` Input:** `3`, `7` → Header: `7,3` | Countdown: `7 6 5 4 3 `
+  * **`2.7` Input:** `10`, `14` → Header: `14,10` | Array output: `14 13 12 11 10 `
+
+---
+
+## Demo 4: `2.8` — Snakes and Ladders (Iteration 3 — Full Game)
+
+![Swapping Numbers Program](assets/e4.gif)
+
+* **File:** `2-8-snakes-and-ladders3.s`
+* **Purpose:** Demonstrates the complete 10×10 (`0`–`99`) Snakes and Ladders game in RARS, including random placement of 10 snakes (`'S'`, ASCII `83`) and 10 ladders (`'L'`, ASCII `76`), two-die rolls (`2`–`12`), row-shift jumps (`-10` / `+10`), board boundary clamping (`[0, 99]`), and win detection at tile `99`.
+* **Test Inputs:** Press `Enter` in the RARS **Run I/O** console at each prompt to advance turns.
+* **Verified Behavior:**
+  * Player `'P'` (ASCII `80`) starts at tile `0` and advances by the two-dice sum (`s2` in `2`–`12`).
+  * Landing on `'S'` drops the player down one row (`-10`, clamped at `0`).
+  * Landing on `'L'` climbs the player up one row (`+10`, clamped at `99`).
+  * Reaching tile `99` prints the victory banner and exits cleanly (`ecall` `10`).
