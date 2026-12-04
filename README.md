@@ -7,13 +7,9 @@ Logisim-evolution CPU simulation (v4.0.0) covering ALU, subroutines, arrays, loo
 ## Opening the Circuit & Loading Instructions
 
 1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `/Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, `ALU`, or `DMX`) and your main CPU circuit.
-   
 2. **Save your `v2.0 raw` files:** Put your demo instructions and ROM data into plain `.txt` files with `v2.0 raw` on the very first line.
-   
 3. **Load program instructions:** Right-click the instruction memory component on the schematic and choose **Load Image...**, then select your program `.txt` file so execution begins from address `0x00`.
-   
 4. **Load secondary ROM data (`8xxx`):** For the ROM banner demo, right-click the secondary ROM component, select **Load Image...**, and load the `v2.0 raw` banner image (`48 49 21 0A`).
-   
 5. **Edit values directly (optional):** Right-click a memory component and choose **Edit Contents...** if you want to inspect or change individual hex words without reloading a file.
 
 ## Instruction Format (16-Bit)
@@ -47,12 +43,8 @@ Each 16-bit instruction word (`bits 15-0`) is split into three fields:
 1. **ROM Access & Keyboard-to-TTY (`8xxx` + `6xxx`):**
    * Loads ASCII characters (`48 49 21 0A` = `HI!\n`) from secondary ROM (`8000`–`8003`) and prints them to the TTY (`5000`).
    * Loops reading keyboard characters (`6000`), branching on non-zero `ACC` (`400D`), forcing a non-zero `ACC` (`1001`) before loop-back (`4009`) so polling continues smoothly, and outputting characters to the TTY (`5000`).
-     
-3. **Countdown (`9` to `1`):** Exercises accumulator/ALU decrementing, loop control, and TTY output.
-   
-5. **Swap & Print (`1C` & `5D`):** Exercises comparisons (`2501`), conditional branching (`4017`), main RAM storage and swap (`2xxx`/`3xxx` via `Use_Memory`), nibble extraction and ASCII conversion (`2700`/`2600`), and loop-back (`4005`).
-
-# Demos
+2. **Countdown (`9` to `1`):** Exercises accumulator/ALU decrementing, loop control, and TTY output.
+3. **Swap & Print (`1C` & `5D`):** Exercises comparisons (`2501`), conditional branching (`4017`), main RAM storage and swap (`2xxx`/`3xxx` via `Use_Memory`), nibble extraction and ASCII conversion (`2700`/`2600`), and loop-back (`4005`).
 
 ## 1) Rom Access + Keyboard-to-TTY Program
 
@@ -192,15 +184,12 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
 ## How to Run (RARS)
 
 1. Open any `.s` file in **RARS** (RISC-V Assembler and Runtime Simulator).
-   
 2. Press **F3** (Assemble) and **F5** (Run).
-   
 3. Interact via the **Run I/O** console when prompted for numbers or `Enter` key presses.
 
 ## Quick Code Notes Before Submission
 
 * **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`.
-  
 * **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads.
 
   ## RISC-V (RARS) Assembly Demo Runs
@@ -220,7 +209,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ## Demo 1: `2.1–2.4` — Sum, Bitwise Operations & Subroutine
 
-![Swapping Numbers Program](assets/e1.gif)
+![Sum, Bitwise Operations & Subroutine](assets/e1.gif)
 
 * **Files:**
   * `2-1-to-2-3-sum-and-bitwise.s`
@@ -241,7 +230,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ## Demo 2: `2.5` — Two-Number Sort & Swap (Temp Register & In-Place XOR)
 
-![Swapping Numbers Program](assets/e2.gif)
+![Two-Number Sort & Swap](assets/e2.gif)
 
 * **Files:**
   * `2-5-swapping-numbers.s`
@@ -256,7 +245,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ## Demo 3: `2.6–2.7` — Countdown Loop & 32-Bit Word Array
 
-![Swapping Numbers Program](assets/e3.gif)
+![Countdown Loop & 32-Bit Word Array](assets/e3.gif)
 
 * **Files:**
   * `2-6-countdown-loop.s`
@@ -272,7 +261,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ## Demo 4: `2.8` — Snakes and Ladders (Iteration 3 — Full Game)
 
-![Swapping Numbers Program](assets/e4.gif)
+![Snakes and Ladders](assets/e4.gif)
 
 * **File:** `2-8-snakes-and-ladders3.s`
 * **Purpose:** Demonstrates the complete 10×10 (`0`–`99`) Snakes and Ladders game in RARS, including random placement of 10 snakes (`'S'`, ASCII `83`) and 10 ladders (`'L'`, ASCII `76`), two-die rolls (`2`–`12`), row-shift jumps (`-10` / `+10`), board boundary clamping (`[0, 99]`), and win detection at tile `99`.
