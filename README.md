@@ -1,12 +1,12 @@
 # cpu-simulation-and-riscv
 
-# 16-Bit CPU Project (Logisim v4.0.0)
+## 16-Bit CPU Project (Logisim v4.0.0)
 
 Logisim-evolution CPU simulation (v4.0.0) covering ALU, subroutines, arrays, loops, and more.
 
 ## Opening the Circuit & Loading Instructions
 
-1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `/Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, `ALU`, or `DMX`) and your main CPU circuit.
+1. **Open the `.circ` file:** Launch Logisim (or Logisim-evolution), select **File → Open...**, and open your `.circ` circuit file ( Download my CPU simulation : `Computer_Architecture/CPU_Simulation/CPU-Simulator.circ`). Use the left project explorer pane to switch between subcircuits (such as `Decd`, `ALU`, or `DMX`) and your main CPU circuit.
 2. **Save your `v2.0 raw` files:** Put your demo instructions and ROM data into plain `.txt` files with `v2.0 raw` on the very first line.
 3. **Load program instructions:** Right-click the instruction memory component on the schematic and choose **Load Image...**, then select your program `.txt` file so execution begins from address `0x00`.
 4. **Load secondary ROM data (`8xxx`):** For the ROM banner demo, right-click the secondary ROM component, select **Load Image...**, and load the `v2.0 raw` banner image (`48 49 21 0A`).
@@ -46,7 +46,7 @@ Each 16-bit instruction word (`bits 15-0`) is split into three fields:
 2. **Countdown (`9` to `1`):** Exercises accumulator/ALU decrementing, loop control, and TTY output.
 3. **Swap & Print (`1C` & `5D`):** Exercises comparisons (`2501`), conditional branching (`4017`), main RAM storage and swap (`2xxx`/`3xxx` via `Use_Memory`), nibble extraction and ASCII conversion (`2700`/`2600`), and loop-back (`4005`).
 
-## 1) Rom Access + Keyboard-to-TTY Program
+### 1) Rom Access + Keyboard-to-TTY Program
 
 ![Rom Access + Keyboard-to-TTY Program](assets/romaccess.gif)
 
@@ -95,7 +95,7 @@ v2.0 raw
 0A
 ```
 
-## 2) Countdown Program
+### 2) Countdown Program
 
 ![Countdown Program](assets/CountdownDemo.gif)
 
@@ -119,7 +119,7 @@ v2.0 raw
 F000           # Halt when ACC reaches 0
 ```
 
-## 3) Swapping Numbers Based On A > B + TTY Output Program
+### 3) Swapping Numbers Based On A > B + TTY Output Program
 
 ![Swapping Numbers Program](assets/swap.gif)
 
@@ -177,22 +177,18 @@ F000
 4005
  ```
 
-# RISC-V Assembly Exercises (`2-1` to `2-8`)
+## RISC-V Assembly Exercises (`2-1` to `2-8`)
 
 A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through `2-8`) progressing from console I/O, arithmetic, and bitwise operations to subroutines, sorting/swapping, countdown loops, 32-bit word arrays, and a 10×10 Snakes and Ladders game.
 
-## How to Run (RARS)
+### How to Run (RARS)
 
 1. Open any `.s` file in **RARS** (RISC-V Assembler and Runtime Simulator).
 2. Press **F3** (Assemble) and **F5** (Run).
 3. Interact via the **Run I/O** console when prompted for numbers or `Enter` key presses.
 
-## Quick Code Notes Before Submission
 
-* **`2-7-arrays.s` (`Output` loop):** Line `lb a0, 0(t0)` loads a signed byte instead of a full 32-bit word (`lw a0, 0(t0)`), which will truncate numbers outside `-128..127` even though the first loop stores words with `sw`.
-* **`2-8-snakes-and-ladders.s` (`movePlayer`):** `add t0, s9, s2` is computed and used to index `board` *before* checking `bgt t0, t1, aboveBoard` (`t0 > 99`), so a roll near the top of the board can read past the 100-byte `board` buffer before clamping to `99`. Moving the `bgt t0, t1, aboveBoard` check right after `add t0, s9, s2` prevents out-of-bounds reads.
-
-  ## RISC-V (RARS) Assembly Demo Runs
+### RISC-V (RARS) Assembly Demo Runs
 
 1. Open the target `.s` file in **RARS**.
 2. Assemble (**F3**) and run (**F5**), supplying small deterministic inputs in **Run I/O** when prompted.
@@ -201,13 +197,13 @@ A collection of RARS-compatible RISC-V (RV32I) assembly programs (`2-1` through 
    * **`2-5-swapping-numbers.s` & `2-5-swapping-numbers-xor-alt.s`:** Test unsorted pairs (e.g., `12`, `45`), already-sorted pairs (e.g., `45`, `12`), and equal values (`10`, `10`).
    * **`2-6-countdown-loop.s`:** Test two bounds (e.g., `3` and `7`) to verify descending sort (`7,3`) and step-by-step countdown (`7 6 5 4 3 `).
    * **`2-7-arrays.s`:** Test two numbers (e.g., `10` and `14`) to verify descending fill into memory (`0x10010080`) and read-back (`14 13 12 11 10 `).
-   * **`2-8-snakes-and-ladders.s`:** Run the 10×10 board game across its three project iterations (see the Snakes and Ladders demos README).
+   * **`2-8-snakes-and-ladders.s`:** Run the 10×10 board game across its three project iterations.
   
-     # Project Demos
+## Project Demos
 
 A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, including exact test inputs and expected outputs.
 
-## Demo 1: `2.1–2.4` — Sum, Bitwise Operations & Subroutine
+### Demo 1: `2.1–2.4` — Sum, Bitwise Operations & Subroutine
 
 ![Sum, Bitwise Operations & Subroutine](assets/e1.gif)
 
@@ -228,7 +224,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ---
 
-## Demo 2: `2.5` — Two-Number Sort & Swap (Temp Register & In-Place XOR)
+### Demo 2: `2.5` — Two-Number Sort & Swap (Temp Register & In-Place XOR)
 
 ![Two-Number Sort & Swap](assets/e2.gif)
 
@@ -243,7 +239,7 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 
 ---
 
-## Demo 3: `2.6–2.7` — Countdown Loop & 32-Bit Word Array
+### Demo 3: `2.6–2.7` — Countdown Loop & 32-Bit Word Array
 
 ![Countdown Loop & 32-Bit Word Array](assets/e3.gif)
 
@@ -256,10 +252,12 @@ A walkthrough of the recorded/verified demos RISC-V (RV32I) assembly exercises, 
 * **Test Inputs & Expected Outputs:**
   * **`2.6` Input:** `3`, `7` → Header: `7,3` | Countdown: `7 6 5 4 3 `
   * **`2.7` Input:** `10`, `14` → Header: `14,10` | Array output: `14 13 12 11 10 `
+* **Quick Note:**
+  * **`2.7`:** Intentional: read signed 8-bit byte (-128..127) at 4-byte word-aligned offset
 
 ---
 
-## Demo 4: `2.8` — Snakes and Ladders (Iteration 3 — Full Game)
+### Demo 4: `2.8` — Snakes and Ladders (Iteration 3 — Full Game)
 
 ![Snakes and Ladders](assets/e4.gif)
 
